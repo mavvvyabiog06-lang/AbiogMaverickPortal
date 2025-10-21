@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="5" fill="#fff"/><path d="M6 8h12v2H6zM6 12h12v2H6z" fill="#1256c1"/></svg>
+          <h1>ICCT STUDENT PORTAL</h1>
+        </div>
+        <nav class="nav" aria-label="Main navigation">
+          <button class="nav-btn active" data-tab="dashboard"><span class="icon">🏠</span> <span class="label">Dashboard</span></button>
+          <button class="nav-btn" data-tab="profile"><span class="icon">👤</span> <span class="label">Profile</span></button>
+          <button class="nav-btn" data-tab="courses"><span class="icon">📚</span> <span class="label">Courses</span></button>
+          <button class="nav-btn" data-tab="assignments"><span class="icon">📝</span> <span class="label">Assignments</span></button>
+          <button class="nav-btn" data-tab="grades"><span class="icon">📊</span> <span class="label">Grades</span></button>
+          <button class="nav-btn" data-tab="ledger"><span class="icon">💰</span> <span class="label">Accounts</span></button>
+          <button class="nav-btn" data-tab="settings"><span class="icon">⚙️</span> <span class="label">Settings</span></button>
+          <button class="nav-btn" id="logoutBtn"><span class="icon">🚪</span> <span class="label">Logout</span></button>
+        </nav>
+        <div class="sidebar-foot">
+          <small>© <span id="year"></span> BluePortal</small>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="auth" id="authSection">
+          <div class="card auth-card" id="registerCard">
+            <h2>Create account</h2>
+            <form id="registerForm">
+              <div class="row"><label>Full name<input name="name" required></label></div>
+              <div class="row"><label>Email<input name="email" type="email" required></label></div>
+              <div class="row"><label>Password<input name="password" type="password" minlength="6" required></label></div>
+              <div class="row"><label>Student ID<input name="studentId" required></label></div>
+              <div class="row"><label>Program
+                <select name="program" required>
+                  <option value="">Select your program</option>
+                  <optgroup label="Computer Science">
+                    <option value="CS">Bachelor of Science in Computer Science</option>
+                    <option value="IT">Bachelor of Science in Information Technology</option>
+                    <option value="IS">Bachelor of Science in Information Systems</option>
+                  </optgroup>
+                  <optgroup label="Engineering">
+                    <option value="CE">Bachelor of Science in Civil Engineering</option>
+                    <option value="EE">Bachelor of Science in Electrical Engineering</option>
+                    <option value="ME">Bachelor of Science in Mechanical Engineering</option>
+                  </optgroup>
+                  <optgroup label="Business">
+                    <option value="BSBA">Bachelor of Science in Business Administration</option>
+                    <option value="BSCA">Bachelor of Science in Computer Applications</option>
+                    <option value="BSA">Bachelor of Science in Accountancy</option>
+                  </optgroup>
+                  <optgroup label="Education">
+                    <option value="BEED">Bachelor of Elementary Education</option>
+                    <option value="BSED">Bachelor of Secondary Education</option>
+                  </optgroup>
+                </select>
+              </label></div>
+              <div class="row"><label>Year Level
+                <select name="yearLevel" required>
+                  <option value="">Select year level</option>
+                  <option value="1st Year">1st Year</option>
+                  <option value="2nd Year">2nd Year</option>
+                  <option value="3rd Year">3rd Year</option>
+                  <option value="4th Year">4th Year</option>
+                </select>
+              </label></div>
+              <div class="row actions">
+                <button type="submit" class="primary">Register</button>
+                <button type="button" id="showLogin">Have an account? Login</button>
+              </div>
+              <div class="message" id="regMsg"></div>
+            </form>
+          </div>
+
+          <div class="card auth-card hidden" id="loginCard">
+            <h2>Login</h2>
+            <form id="loginForm">
+              <div class="row"><label>Email<input name="email" type="email" required></label></div>
+              <div class="row"><label>Password<input name="password" type="password" required></label></div>
+              <div class="row actions">
+                <button type="submit" class="primary">Login</button>
+                <button type="button" id="showRegister">Create account</button>
+              </div>
+              <div class="message" id="loginMsg"></div>
+            </form>
+          </div>
+        </section>
+
+        <section class="content hidden" id="contentSection">
+          <header class="topbar">
+            <div>
+              <h2 id="pageTitle">Dashboard</h2>
+              <p class="muted" id="welcome"></p>
+            </div>
+            <div class="user-info">
+              <span id="userEmail"></span>
+            </div>
+          </header>
+
+          <div class="tabs">
+            <div class="tab" id="dashboardTab">
+              <h3>Overview</h3>
+              <p>Welcome to your student portal. Use the navigation on the left to switch between sections.</p>
+              <div class="cards">
+                <div class="small-card">
+                  <h4 id="courseCount">0</h4>
+                  <p>Courses</p>
+                </div>
+                <div class="small-card">
+                  <h4 id="assignCount">0</h4>
+                  <p>Assignments</p>
+                </div>
+                <div class="small-card">
+                  <h4 id="gpa">0.00</h4>
+                  <p>GPA</p>
+                </div>
+              </div>
+              
+              <div class="dashboard-overview">
+                <h4>📊 Academic Overview</h4>
+                <div class="overview-cards">
+                  <div class="overview-card">
+                    <div class="overview-icon">📚</div>
+                    <div class="overview-content">
+                      <h5>Enrolled Courses</h5>
+                      <div class="overview-value" id="dashboardEnrolledCount">0</div>
+                    </div>
+                  </div>
+                  <div class="overview-card">
+                    <div class="overview-icon">📝</div>
+                    <div class="overview-content">
+                      <h5>Assignments</h5>
+                      <div class="overview-value" id="dashboardAssignmentsCount">0</div>
+                    </div>
+                  </div>
+                  <div class="overview-card">
+                    <div class="overview-icon">🎓</div>
+                    <div class="overview-content">
+                      <h5>GWA</h5>
+                      <div class="overview-value" id="dashboardGWA">0.00</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="dashboard-sections">
+                <div class="events-section">
+                  <h4>📅 Upcoming Events</h4>
+                  <div class="events-list" id="eventsList">
+                    <div class="event-item">
+                      <div class="event-date">
+                        <span class="event-day">15</span>
+                        <span class="event-month">MAR</span>
+                      </div>
+                      <div class="event-content">
+                        <h5>Midterm Examinations</h5>
+                        <p>All programs - Week 1</p>
+                        <span class="event-type exam">Exam</span>
+                        <div class="event-attendance">
+                          <button class="attendance-btn going" data-event="midterm">Going</button>
+                          <button class="attendance-btn not-going" data-event="midterm">Not Going</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="event-item">
+                      <div class="event-date">
+                        <span class="event-day">22</span>
+                        <span class="event-month">MAR</span>
+                      </div>
+                      <div class="event-content">
+                        <h5>Career Fair 2024</h5>
+                        <p>Main Campus - 9:00 AM</p>
+                        <span class="event-type career">Career</span>
+                        <div class="event-attendance">
+                          <button class="attendance-btn going" data-event="career">Going</button>
+                          <button class="attendance-btn not-going" data-event="career">Not Going</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="event-item">
+                      <div class="event-date">
+                        <span class="event-day">28</span>
+                        <span class="event-month">MAR</span>
+                      </div>
+                      <div class="event-content">
+                        <h5>Student Council Elections</h5>
+                        <p>Online Voting - All Day</p>
+                        <span class="event-type election">Election</span>
+                        <div class="event-attendance">
+                          <button class="attendance-btn going" data-event="election">Going</button>
+                          <button class="attendance-btn not-going" data-event="election">Not Going</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="news-section">
+                  <h4>📰 Campus News</h4>
+                  <div class="news-list" id="newsList">
+                    <div class="news-item">
+                      <div class="news-content">
+                        <h5>New Computer Lab Opens</h5>
+                        <p>State-of-the-art facilities now available for CS and IT students</p>
+                        <span class="news-date">2 days ago</span>
+                      </div>
+                    </div>
+                    <div class="news-item">
+                      <div class="news-content">
+                        <h5>Scholarship Applications Open</h5>
+                        <p>Apply for academic excellence and need-based scholarships</p>
+                        <span class="news-date">1 week ago</span>
+                      </div>
+                    </div>
+                    <div class="news-item">
+                      <div class="news-content">
+                        <h5>Library Extended Hours</h5>
+                        <p>Library now open until 10 PM for exam preparation</p>
+                        <span class="news-date">2 weeks ago</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="exam-permit-section">
+                <h4>📋 Exam Permits</h4>
+                <button class="exam-permit-btn" id="generateExamPermit">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Generate Exam Permit
+                </button>
+              </div>
+            </div>
+
+            <div class="tab hidden" id="profileTab">
+              <h3>Profile</h3>
+              <div class="profile-container">
+                <div class="profile-header">
+                  <div class="profile-image-container">
+                    <div class="profile-image" id="profileImage">
+                      <img id="profileImg" src="" alt="Profile Picture" style="display: none;">
+                      <div class="profile-placeholder" id="profilePlaceholder">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="#6B7280"/>
+                          <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="#6B7280"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <button type="button" class="change-photo-btn" id="changePhotoBtn">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9C3 7.89543 3.89543 7 5 7H5.92963C6.59834 7 7.2228 6.6658 7.59373 6.1094L8.40627 4.8906C8.7772 4.3342 9.40166 4 10.0704 4H14C15.1046 4 16 4.89543 16 6V7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="13" r="3" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                      Change Photo
+                    </button>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                  </div>
+                  <div class="profile-info">
+                    <h2 id="profileName">Student Name</h2>
+                    <p class="profile-email" id="profileEmail">student@school.edu</p>
+                    <p class="profile-id" id="profileStudentId">Student ID: S12345</p>
+                  </div>
+                </div>
+                
+              <form id="profileForm" class="profile-form">
+                  <div class="form-section">
+                    <h4>Personal Information</h4>
+                    <div class="form-group">
+                      <label>Full name<input name="name" placeholder="Enter your full name"></label>
+                    </div>
+                    <div class="form-group">
+                      <label>Email<input name="email" type="email" disabled placeholder="Email cannot be changed"></label>
+                    </div>
+                    <div class="form-group">
+                      <label>Student ID<input name="studentId" placeholder="Enter your student ID"></label>
+                    </div>
+                  </div>
+                  
+                  <div class="form-actions">
+                    <button class="primary" type="submit">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      Save Profile
+                    </button>
+                  </div>
+                <div class="message" id="profileMsg"></div>
+              </form>
+              
+              <div class="profile-courses">
+                <h4>📚 Enrolled Courses</h4>
+                <div class="enrolled-courses-list" id="profileEnrolledCourses">
+                  <p class="no-courses">No courses enrolled yet.</p>
+                </div>
+              </div>
+              </div>
+            </div>
+
+            <div class="tab hidden" id="coursesTab">
+              <h3>Courses</h3>
+              <div class="courses-container">
+                <!-- Enrollment System -->
+                <div class="enrollment-section">
+                  <h4>📋 Course Enrollment</h4>
+                  <div class="enrollment-controls">
+                    <div class="enrollment-summary">
+                      <div class="summary-card">
+                        <h5>Enrolled Courses</h5>
+                        <div class="summary-value" id="enrolledCount">0</div>
+                      </div>
+                      <div class="summary-card">
+                        <h5>Total Units</h5>
+                        <div class="summary-value" id="totalUnits">0</div>
+                      </div>
+                      <div class="summary-card">
+                        <h5>Total Amount</h5>
+                        <div class="summary-value" id="totalAmount">₱0.00</div>
+                      </div>
+                      <div class="summary-card">
+                        <h5>Payment Status</h5>
+                        <div class="summary-value" id="paymentStatus">Pending</div>
+                      </div>
+                    </div>
+                    
+                    <div class="enrollment-actions">
+                      <button class="enroll-btn" id="enrollBtn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Enroll in Courses
+                      </button>
+                      <button class="print-form-btn" id="printFormBtn" disabled>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 9V2H18V9M6 18H4C3.46957 18 2.96086 17.7893 2.58579 17.4142C2.21071 17.0391 2 16.5304 2 16V11C2 10.4696 2.21071 9.96086 2.58579 9.58579C2.96086 9.21071 3.46957 9 4 9H20C20.5304 9 21.0391 9.21071 21.4142 9.58579C21.7893 9.96086 22 10.4696 22 11V16C22 16.5304 21.7893 17.0391 21.4142 17.4142C21.0391 17.7893 20.5304 18 20 18H18M6 14H18V22H6V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Print Registration Form
+                      </button>
+                    </div>
+                    
+                    <div class="payment-options-section">
+                      <h5>💳 Payment Options</h5>
+                      <div class="payment-options-grid">
+                        <div class="payment-option-card">
+                          <input type="radio" id="fullPayment" name="paymentType" value="full" checked>
+                          <label for="fullPayment" class="payment-option">
+                            <div class="payment-option-icon">💰</div>
+                            <div class="payment-option-content">
+                              <h6>Full Payment</h6>
+                              <p>Pay entire amount upfront</p>
+                              <span class="discount-badge">15% Discount</span>
+                            </div>
+                          </label>
+                        </div>
+                        <div class="payment-option-card">
+                          <input type="radio" id="installmentPayment" name="paymentType" value="installment">
+                          <label for="installmentPayment" class="payment-option">
+                            <div class="payment-option-icon">📅</div>
+                            <div class="payment-option-content">
+                              <h6>Installment</h6>
+                              <p>Pay in 4 installments</p>
+                              <span class="installment-info">No discount</span>
+                            </div>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="enrolled-courses" id="enrolledCourses">
+                    <h5>My Enrolled Courses</h5>
+                    <div class="enrolled-list" id="enrolledList">
+                      <p class="no-courses">No courses enrolled yet. Click "Enroll in Courses" to start.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 1st Year Courses -->
+                <div class="year-section">
+                  <h4>1st Year Courses</h4>
+                  
+                  <div class="trimester-section">
+                    <h5>1st Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card" data-course="CS101" data-price="1500" data-slots="25" data-available="18">
+                        <div class="course-header">
+                          <h5>CS 101 - Introduction to Computer Science</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Maria Santos</p>
+                        <p class="course-description">Fundamentals of computer science and programming</p>
+                        <div class="course-schedule">MWF 8:00-9:00 AM</div>
+                        <div class="course-pricing">
+                          <span class="course-price">₱1,500.00</span>
+                          <span class="course-slots">18/25 slots available</span>
+                        </div>
+                        <div class="course-actions">
+                          <button class="enroll-course-btn" data-course="CS101">Enroll</button>
+                        </div>
+                      </div>
+                      <div class="course-card" data-course="MATH101" data-price="1200" data-slots="30" data-available="22">
+                        <div class="course-header">
+                          <h5>MATH 101 - College Algebra</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. John Rodriguez</p>
+                        <p class="course-description">Algebraic concepts and problem-solving techniques</p>
+                        <div class="course-schedule">TTH 10:00-11:30 AM</div>
+                        <div class="course-pricing">
+                          <span class="course-price">₱1,200.00</span>
+                          <span class="course-slots">22/30 slots available</span>
+                        </div>
+                        <div class="course-actions">
+                          <button class="enroll-course-btn" data-course="MATH101">Enroll</button>
+                        </div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>ENG 101 - English Communication</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Anna Cruz</p>
+                        <p class="course-description">Written and oral communication skills</p>
+                        <div class="course-schedule">MWF 1:00-2:00 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="trimester-section">
+                    <h5>2nd Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 102 - Programming Fundamentals</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Robert Garcia</p>
+                        <p class="course-description">Basic programming concepts and problem solving</p>
+                        <div class="course-schedule">MWF 8:00-9:00 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>MATH 102 - Trigonometry</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Lisa Thompson</p>
+                        <p class="course-description">Trigonometric functions and applications</p>
+                        <div class="course-schedule">TTH 10:00-11:30 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>PHYS 101 - General Physics</h5>
+                          <span class="course-credits">4 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Michael Brown</p>
+                        <p class="course-description">Basic principles of physics and mechanics</p>
+                        <div class="course-schedule">TTH 2:00-4:00 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="trimester-section">
+                    <h5>3rd Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 103 - Object-Oriented Programming</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Sarah Wilson</p>
+                        <p class="course-description">OOP concepts, classes, and inheritance</p>
+                        <div class="course-schedule">MWF 8:00-9:00 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>MATH 103 - Statistics</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. David Martinez</p>
+                        <p class="course-description">Statistical analysis and probability</p>
+                        <div class="course-schedule">TTH 10:00-11:30 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>HUM 101 - Introduction to Humanities</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Elena Rodriguez</p>
+                        <p class="course-description">Humanities and social sciences overview</p>
+                        <div class="course-schedule">MWF 1:00-2:00 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 2nd Year Courses -->
+                <div class="year-section">
+                  <h4>2nd Year Courses</h4>
+                  
+                  <div class="trimester-section">
+                    <h5>1st Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 201 - Data Structures and Algorithms</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. James Anderson</p>
+                        <p class="course-description">Advanced programming concepts and algorithm design</p>
+                        <div class="course-schedule">MWF 9:00-10:00 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>MATH 201 - Calculus I</h5>
+                          <span class="course-credits">4 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Jennifer Lee</p>
+                        <p class="course-description">Differential and integral calculus</p>
+                        <div class="course-schedule">TTH 9:00-10:30 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>ENG 201 - Technical Writing</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Carlos Mendez</p>
+                        <p class="course-description">Technical documentation and communication</p>
+                        <div class="course-schedule">MWF 1:00-2:00 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="trimester-section">
+                    <h5>2nd Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 202 - Database Management Systems</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Maria Santos</p>
+                        <p class="course-description">Database design, implementation, and management</p>
+                        <div class="course-schedule">TTH 11:00-12:30 PM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>MATH 202 - Calculus II</h5>
+                          <span class="course-credits">4 units</span>
+                        </div>
+                        <p class="course-professor">Prof. John Rodriguez</p>
+                        <p class="course-description">Advanced calculus and multivariable functions</p>
+                        <div class="course-schedule">MWF 2:00-3:00 PM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 203 - Web Development</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Anna Cruz</p>
+                        <p class="course-description">Frontend and backend web technologies</p>
+                        <div class="course-schedule">TTH 1:00-2:30 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="trimester-section">
+                    <h5>3rd Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 204 - Computer Organization</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Robert Garcia</p>
+                        <p class="course-description">Computer architecture and assembly language</p>
+                        <div class="course-schedule">MWF 9:00-10:00 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>MATH 203 - Discrete Mathematics</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Lisa Thompson</p>
+                        <p class="course-description">Logic, sets, and mathematical reasoning</p>
+                        <div class="course-schedule">TTH 10:00-11:30 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 205 - Software Engineering I</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Michael Brown</p>
+                        <p class="course-description">Software development lifecycle and methodologies</p>
+                        <div class="course-schedule">MWF 3:00-4:00 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 3rd Year Courses -->
+                <div class="year-section">
+                  <h4>3rd Year Courses</h4>
+                  
+                  <div class="trimester-section">
+                    <h5>1st Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 301 - Software Engineering II</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Sarah Wilson</p>
+                        <p class="course-description">Advanced software engineering practices</p>
+                        <div class="course-schedule">MWF 10:00-11:00 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 302 - Computer Networks</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. David Martinez</p>
+                        <p class="course-description">Network protocols, security, and administration</p>
+                        <div class="course-schedule">TTH 9:00-10:30 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 303 - Operating Systems</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Elena Rodriguez</p>
+                        <p class="course-description">OS concepts, processes, and memory management</p>
+                        <div class="course-schedule">MWF 2:00-3:00 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="trimester-section">
+                    <h5>2nd Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 304 - Mobile Application Development</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. James Anderson</p>
+                        <p class="course-description">iOS and Android app development</p>
+                        <div class="course-schedule">MWF 3:00-4:00 PM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 305 - Artificial Intelligence</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Jennifer Lee</p>
+                        <p class="course-description">Machine learning and AI algorithms</p>
+                        <div class="course-schedule">TTH 2:00-3:30 PM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 306 - Information Security</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Carlos Mendez</p>
+                        <p class="course-description">Cybersecurity principles and practices</p>
+                        <div class="course-schedule">MWF 1:00-2:00 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="trimester-section">
+                    <h5>3rd Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 307 - Cloud Computing</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Maria Santos</p>
+                        <p class="course-description">Cloud platforms and distributed systems</p>
+                        <div class="course-schedule">TTH 9:00-10:30 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 308 - Data Science</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. John Rodriguez</p>
+                        <p class="course-description">Data analysis, visualization, and machine learning</p>
+                        <div class="course-schedule">MWF 10:00-11:00 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 309 - Capstone Project I</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Anna Cruz</p>
+                        <p class="course-description">Project planning and initial development</p>
+                        <div class="course-schedule">TTH 1:00-2:30 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- 4th Year Courses -->
+                <div class="year-section">
+                  <h4>4th Year Courses</h4>
+                  
+                  <div class="trimester-section">
+                    <h5>1st Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 401 - Advanced Software Engineering</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Robert Garcia</p>
+                        <p class="course-description">Enterprise software development and architecture</p>
+                        <div class="course-schedule">MWF 9:00-10:00 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 402 - Capstone Project II</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Lisa Thompson</p>
+                        <p class="course-description">Advanced project development and implementation</p>
+                        <div class="course-schedule">TTH 10:00-11:30 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 403 - Professional Ethics</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Michael Brown</p>
+                        <p class="course-description">IT ethics and professional responsibility</p>
+                        <div class="course-schedule">MWF 1:00-2:00 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="trimester-section">
+                    <h5>2nd Trimester</h5>
+                    <div class="courses-grid">
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 404 - OJT Preparation</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Sarah Wilson</p>
+                        <p class="course-description">Preparing for industry internship</p>
+                        <div class="course-schedule">MWF 2:00-3:00 PM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 405 - Research Methods</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. David Martinez</p>
+                        <p class="course-description">Research methodology and thesis preparation</p>
+                        <div class="course-schedule">TTH 9:00-10:30 AM</div>
+                      </div>
+                      <div class="course-card">
+                        <div class="course-header">
+                          <h5>CS 406 - Entrepreneurship</h5>
+                          <span class="course-credits">3 units</span>
+                        </div>
+                        <p class="course-professor">Prof. Elena Rodriguez</p>
+                        <p class="course-description">IT entrepreneurship and business planning</p>
+                        <div class="course-schedule">MWF 3:00-4:00 PM</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="trimester-section">
+                    <h5>3rd Trimester - OJT</h5>
+                    <div class="courses-grid">
+                      <div class="course-card ojt-card">
+                        <div class="course-header">
+                          <h5>CS 407 - On-the-Job Training (OJT)</h5>
+                          <span class="course-credits">6 units</span>
+                        </div>
+                        <p class="course-professor">Industry Supervisor</p>
+                        <p class="course-description">400 hours of supervised work experience in IT industry</p>
+                        <div class="course-schedule">Full-time (40 hours/week)</div>
+                        <div class="ojt-details">
+                          <p><strong>Duration:</strong> 10 weeks (400 hours)</p>
+                          <p><strong>Requirements:</strong> Portfolio, Weekly Reports, Final Presentation</p>
+                          <p><strong>Assessment:</strong> Industry Supervisor + Faculty Coordinator</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              
+              <div class="add-course-section">
+                <h4>Add Custom Course</h4>
+                <form id="addCourseForm" class="course-form">
+                  <div class="form-row">
+                    <input name="title" placeholder="Course title" required>
+                <input name="code" placeholder="Course code" required>
+                    <input name="professor" placeholder="Professor name" required>
+                    <input name="credits" type="number" placeholder="Units" min="1" max="6" required>
+                  </div>
+                  <div class="form-row">
+                    <input name="description" placeholder="Course description" required>
+                    <input name="schedule" placeholder="Schedule (e.g., MWF 8:00-9:00 AM)" required>
+                    <select name="year" required>
+                      <option value="">Select Year</option>
+                      <option value="1st Year">1st Year</option>
+                      <option value="2nd Year">2nd Year</option>
+                      <option value="3rd Year">3rd Year</option>
+                      <option value="4th Year">4th Year</option>
+                    </select>
+                    <button class="primary" type="submit">Add Course</button>
+                  </div>
+              </form>
+              </div>
+            </div>
+
+            <div class="tab hidden" id="assignmentsTab">
+              <h3>Assignments</h3>
+              <div class="assignments-container">
+                <div class="assignment-section">
+                  <h4>Current Assignments</h4>
+                  <div class="assignments-grid" id="currentAssignments">
+                    <div class="assignment-card urgent">
+                      <div class="assignment-header">
+                        <h5>CS 201 - Data Structures Project</h5>
+                        <span class="assignment-due">Due: March 20, 2024</span>
+                      </div>
+                      <p class="assignment-course">Data Structures and Algorithms</p>
+                      <p class="assignment-description">Implement a binary search tree with insertion, deletion, and traversal operations</p>
+                      <div class="assignment-status">Status: In Progress</div>
+                      <div class="assignment-priority">Priority: High</div>
+                    </div>
+                    
+                    <div class="assignment-card">
+                      <div class="assignment-header">
+                        <h5>MATH 201 - Calculus Problem Set</h5>
+                        <span class="assignment-due">Due: March 25, 2024</span>
+                      </div>
+                      <p class="assignment-course">Calculus I</p>
+                      <p class="assignment-description">Solve 20 problems on derivatives and limits</p>
+                      <div class="assignment-status">Status: Not Started</div>
+                      <div class="assignment-priority">Priority: Medium</div>
+                    </div>
+                    
+                    <div class="assignment-card">
+                      <div class="assignment-header">
+                        <h5>CS 202 - Database Design</h5>
+                        <span class="assignment-due">Due: March 30, 2024</span>
+                      </div>
+                      <p class="assignment-course">Database Management Systems</p>
+                      <p class="assignment-description">Design ERD for a library management system</p>
+                      <div class="assignment-status">Status: Not Started</div>
+                      <div class="assignment-priority">Priority: Medium</div>
+                    </div>
+                    
+                    <div class="assignment-card">
+                      <div class="assignment-header">
+                        <h5>ENG 201 - Technical Report</h5>
+                        <span class="assignment-due">Due: April 5, 2024</span>
+                      </div>
+                      <p class="assignment-course">Technical Writing</p>
+                      <p class="assignment-description">Write a 10-page technical report on software development methodologies</p>
+                      <div class="assignment-status">Status: Not Started</div>
+                      <div class="assignment-priority">Priority: Low</div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="assignment-section">
+                  <h4>Completed Assignments</h4>
+                  <div class="assignments-grid" id="completedAssignments">
+                    <div class="assignment-card completed">
+                      <div class="assignment-header">
+                        <h5>CS 101 - Programming Exercise</h5>
+                        <span class="assignment-grade">Grade: 95/100</span>
+                      </div>
+                      <p class="assignment-course">Introduction to Computer Science</p>
+                      <p class="assignment-description">Basic C++ programming exercises</p>
+                      <div class="assignment-status">Status: Completed</div>
+                      <div class="assignment-feedback">Feedback: Excellent work! Code is well-structured and efficient.</div>
+                    </div>
+                    
+                    <div class="assignment-card completed">
+                      <div class="assignment-header">
+                        <h5>MATH 101 - Algebra Quiz</h5>
+                        <span class="assignment-grade">Grade: 88/100</span>
+                      </div>
+                      <p class="assignment-course">College Algebra</p>
+                      <p class="assignment-description">Quiz on quadratic equations and functions</p>
+                      <div class="assignment-status">Status: Completed</div>
+                      <div class="assignment-feedback">Feedback: Good understanding of concepts. Review graphing techniques.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="add-assignment-section">
+                <h4>Add New Assignment</h4>
+                <form id="addAssignForm" class="assignment-form">
+                  <div class="form-row">
+                <input name="title" placeholder="Assignment title" required>
+                    <input name="course" placeholder="Course name" required>
+                <input name="due" type="date" required>
+                  </div>
+                  <div class="form-row">
+                    <textarea name="description" placeholder="Assignment description" rows="3" required></textarea>
+                    <select name="priority" required>
+                      <option value="">Select Priority</option>
+                      <option value="Low">Low</option>
+                      <option value="Medium">Medium</option>
+                      <option value="High">High</option>
+                    </select>
+                    <button class="primary" type="submit">Add Assignment</button>
+                  </div>
+              </form>
+              </div>
+            </div>
+
+            <div class="tab hidden" id="gradesTab">
+              <h3>Grades</h3>
+              <div class="grades-header">
+                <button class="print-grades-btn" id="printGradesBtn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 9V2H18V9M6 18H4C3.46957 18 2.96086 17.7893 2.58579 17.4142C2.21071 17.0391 2 16.5304 2 16V11C2 10.4696 2.21071 9.96086 2.58579 9.58579C2.96086 9.21071 3.46957 9 4 9H20C20.5304 9 21.0391 9.21071 21.4142 9.58579C21.7893 9.96086 22 10.4696 22 11V16C22 16.5304 21.7893 17.0391 21.4142 17.4142C21.0391 17.7893 20.5304 18 20 18H18M6 14H18V22H6V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  Print Grades
+                </button>
+              </div>
+              <div class="grades-container">
+                <div class="grades-summary">
+                  <div class="gpa-card">
+                    <h4>Current GPA</h4>
+                    <div class="gpa-value">3.25</div>
+                    <p class="gpa-description">Good academic standing</p>
+                  </div>
+                  <div class="grades-stats">
+                    <div class="stat-item">
+                      <span class="stat-label">Total Units</span>
+                      <span class="stat-value">45</span>
+                    </div>
+                    <div class="stat-item">
+                      <span class="stat-label">Completed</span>
+                      <span class="stat-value">30</span>
+                    </div>
+                    <div class="stat-item">
+                      <span class="stat-label">In Progress</span>
+                      <span class="stat-value">15</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="grades-by-year">
+                  <div class="year-grades">
+                    <h4>1st Year - 1st Trimester</h4>
+                    <div class="grades-table">
+                      <div class="grade-row">
+                        <div class="grade-course">CS 101 - Introduction to Computer Science</div>
+                        <div class="grade-professor">Prof. Maria Santos</div>
+                        <div class="grade-units">3 units</div>
+                        <div class="grade-score">92</div>
+                        <div class="grade-equivalent">A-</div>
+                      </div>
+                      <div class="grade-row">
+                        <div class="grade-course">MATH 101 - College Algebra</div>
+                        <div class="grade-professor">Prof. John Rodriguez</div>
+                        <div class="grade-units">3 units</div>
+                        <div class="grade-score">88</div>
+                        <div class="grade-equivalent">B+</div>
+                      </div>
+                      <div class="grade-row">
+                        <div class="grade-course">ENG 101 - English Communication</div>
+                        <div class="grade-professor">Prof. Anna Cruz</div>
+                        <div class="grade-units">3 units</div>
+                        <div class="grade-score">95</div>
+                        <div class="grade-equivalent">A</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="year-grades">
+                    <h4>1st Year - 2nd Trimester</h4>
+                    <div class="grades-table">
+                      <div class="grade-row">
+                        <div class="grade-course">CS 102 - Programming Fundamentals</div>
+                        <div class="grade-professor">Prof. Robert Garcia</div>
+                        <div class="grade-units">3 units</div>
+                        <div class="grade-score">90</div>
+                        <div class="grade-equivalent">A-</div>
+                      </div>
+                      <div class="grade-row">
+                        <div class="grade-course">MATH 102 - Trigonometry</div>
+                        <div class="grade-professor">Prof. Lisa Thompson</div>
+                        <div class="grade-units">3 units</div>
+                        <div class="grade-score">85</div>
+                        <div class="grade-equivalent">B+</div>
+                      </div>
+                      <div class="grade-row">
+                        <div class="grade-course">PHYS 101 - General Physics</div>
+                        <div class="grade-professor">Prof. Michael Brown</div>
+                        <div class="grade-units">4 units</div>
+                        <div class="grade-score">87</div>
+                        <div class="grade-equivalent">B+</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="year-grades">
+                    <h4>2nd Year - 1st Trimester</h4>
+                    <div class="grades-table">
+                      <div class="grade-row">
+                        <div class="grade-course">CS 201 - Data Structures and Algorithms</div>
+                        <div class="grade-professor">Prof. James Anderson</div>
+                        <div class="grade-units">3 units</div>
+                        <div class="grade-score">89</div>
+                        <div class="grade-equivalent">B+</div>
+                      </div>
+                      <div class="grade-row">
+                        <div class="grade-course">MATH 201 - Calculus I</div>
+                        <div class="grade-professor">Prof. Jennifer Lee</div>
+                        <div class="grade-units">4 units</div>
+                        <div class="grade-score">91</div>
+                        <div class="grade-equivalent">A-</div>
+                      </div>
+                      <div class="grade-row">
+                        <div class="grade-course">ENG 201 - Technical Writing</div>
+                        <div class="grade-professor">Prof. Carlos Mendez</div>
+                        <div class="grade-units">3 units</div>
+                        <div class="grade-score">93</div>
+                        <div class="grade-equivalent">A-</div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="year-grades current">
+                    <h4>2nd Year - 2nd Trimester (Current)</h4>
+                    <div class="grades-table">
+                      <div class="grade-row current">
+                        <div class="grade-course">CS 202 - Database Management Systems</div>
+                        <div class="grade-professor">Prof. Maria Santos</div>
+                        <div class="grade-units">3 units</div>
+                        <div class="grade-score">In Progress</div>
+                        <div class="grade-equivalent">-</div>
+                      </div>
+                      <div class="grade-row current">
+                        <div class="grade-course">MATH 202 - Calculus II</div>
+                        <div class="grade-professor">Prof. John Rodriguez</div>
+                        <div class="grade-units">4 units</div>
+                        <div class="grade-score">In Progress</div>
+                        <div class="grade-equivalent">-</div>
+                      </div>
+                      <div class="grade-row current">
+                        <div class="grade-course">CS 203 - Web Development</div>
+                        <div class="grade-professor">Prof. Anna Cruz</div>
+                        <div class="grade-units">3 units</div>
+                        <div class="grade-score">In Progress</div>
+                        <div class="grade-equivalent">-</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="grade-breakdown">
+                  <h4>Grade Distribution</h4>
+                  <div class="grade-chart">
+                    <div class="grade-bar">
+                      <span class="grade-label">A (90-100)</span>
+                      <div class="grade-progress">
+                        <div class="grade-fill" style="width: 40%"></div>
+                      </div>
+                      <span class="grade-count">4 courses</span>
+                    </div>
+                    <div class="grade-bar">
+                      <span class="grade-label">B+ (85-89)</span>
+                      <div class="grade-progress">
+                        <div class="grade-fill" style="width: 50%"></div>
+                      </div>
+                      <span class="grade-count">5 courses</span>
+                    </div>
+                    <div class="grade-bar">
+                      <span class="grade-label">B (80-84)</span>
+                      <div class="grade-progress">
+                        <div class="grade-fill" style="width: 10%"></div>
+                      </div>
+                      <span class="grade-count">1 course</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab hidden" id="ledgerTab">
+              <h3>Account Ledger</h3>
+              <div class="account-summary">
+                <div class="balance-card">
+                  <h4>Account Balance</h4>
+                  <div class="balance-amount" id="accountBalance">₱0.00</div>
+                </div>
+              </div>
+              
+              <div class="ledger-section">
+                <div class="ledger-header">
+                  <h4>Transaction History</h4>
+                  <button class="print-btn" id="printLedgerBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M6 9V2H18V9M6 18H4C3.46957 18 2.96086 17.7893 2.58579 17.4142C2.21071 17.0391 2 16.5304 2 16V11C2 10.4696 2.21071 9.96086 2.58579 9.58579C2.96086 9.21071 3.46957 9 4 9H20C20.5304 9 21.0391 9.21071 21.4142 9.58579C21.7893 9.96086 22 10.4696 22 11V16C22 16.5304 21.7893 17.0391 21.4142 17.4142C21.0391 17.7893 20.5304 18 20 18H18M6 14H18V22H6V14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Print Ledger
+                  </button>
+                </div>
+                <div id="transactionList" class="transaction-list"></div>
+              </div>
+              
+              <div class="payment-simulation">
+                <h4>💳 Payment Simulation</h4>
+                <div class="payment-options" id="paymentOptions">
+                  <!-- Tuition payment will be dynamically added here -->
+                </div>
+                <div class="cash-payment-section" id="cashPaymentSection">
+                  <h5>💵 Cash Payment</h5>
+                  <div class="cash-payment-options" id="cashPaymentOptions">
+                    <!-- Cash payment options will be populated here -->
+                  </div>
+                </div>
+                
+                <div class="installment-payments" id="installmentPayments">
+                  <h5>📅 Tuition Installments</h5>
+                  <div class="installment-options" id="installmentOptions">
+                    <!-- Installment options will be populated here -->
+                  </div>
+                </div>
+                
+                <div class="other-payments">
+                  <h5>Other Fees</h5>
+                  <div class="payment-options">
+                    <button class="payment-btn" data-amount="200" data-desc="Library Fee">
+                      <div class="payment-icon">📚</div>
+                      <div class="payment-info">
+                        <div class="payment-title">Library Fee</div>
+                        <div class="payment-amount">₱200.00</div>
+                      </div>
+                    </button>
+                    <button class="payment-btn" data-amount="150" data-desc="Lab Fee">
+                      <div class="payment-icon">🔬</div>
+                      <div class="payment-info">
+                        <div class="payment-title">Lab Fee</div>
+                        <div class="payment-amount">₱150.00</div>
+                      </div>
+                    </button>
+                    <button class="payment-btn" data-amount="100" data-desc="Student Activity Fee">
+                      <div class="payment-icon">🎭</div>
+                      <div class="payment-info">
+                        <div class="payment-title">Activity Fee</div>
+                        <div class="payment-amount">₱100.00</div>
+                      </div>
+                    </button>
+                    <button class="payment-btn" data-amount="500" data-desc="Drug Test Fee">
+                      <div class="payment-icon">🧪</div>
+                      <div class="payment-info">
+                        <div class="payment-title">Drug Test Fee</div>
+                        <div class="payment-amount">₱500.00</div>
+                      </div>
+                    </button>
+                    <button class="payment-btn" data-amount="300" data-desc="X-Ray Fee">
+                      <div class="payment-icon">🏥</div>
+                      <div class="payment-info">
+                        <div class="payment-title">X-Ray Fee</div>
+                        <div class="payment-amount">₱300.00</div>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="transaction-form-section">
+                <h4>Add Custom Transaction</h4>
+                <form id="addTransactionForm" class="transaction-form">
+                  <div class="form-row">
+                    <label>Transaction Type
+                      <select name="type" required>
+                        <option value="deposit">Deposit</option>
+                        <option value="withdrawal">Withdrawal</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="form-row">
+                    <label>Amount
+                      <input name="amount" type="number" step="0.01" min="0.01" placeholder="0.00" required>
+                    </label>
+                  </div>
+                  <div class="form-row">
+                    <label>Description
+                      <input name="description" type="text" placeholder="Transaction description" required>
+                    </label>
+                  </div>
+                  <div class="form-row">
+                    <button class="primary" type="submit">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                      Add Transaction
+                    </button>
+                  </div>
+                  <div class="message" id="transactionMsg"></div>
+                </form>
+              </div>
+            </div>
+
+            <div class="tab hidden" id="settingsTab">
+              <h3>Settings</h3>
+              <p>Simple client-side settings.</p>
+              <label class="switch"><input type="checkbox" id="prefDark"> Enable compact mode</label>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Welcome modal shown briefly after register/login -->
+    <div id="welcomeModal" class="modal" aria-hidden="true">
+      <div class="modal-box">
+        <h2>Welcome</h2>
+        <p id="welcomeName" style="font-weight:600;font-size:1.05rem;margin:6px 0 0 0">User</p>
+      </div>
+    </div>
+
+    <!-- Enrollment Modal -->
+    <div id="enrollmentModal" class="modal" aria-hidden="true">
+      <div class="modal-box enrollment-modal">
+        <div class="modal-header">
+          <h2>Course Enrollment</h2>
+          <button class="close-btn" id="closeEnrollmentModal">×</button>
+        </div>
+        <div class="modal-content">
+          <div class="available-courses" id="availableCourses">
+            <!-- Courses will be populated here -->
+          </div>
+          <div class="enrollment-summary-modal">
+            <h4>Enrollment Summary</h4>
+            <div class="summary-details" id="enrollmentSummary">
+              <p>Total Courses: <span id="modalCourseCount">0</span></p>
+              <p>Total Units: <span id="modalTotalUnits">0</span></p>
+              <p>Total Amount: <span id="modalTotalAmount">₱0.00</span></p>
+            </div>
+            <div class="modal-actions">
+              <button class="secondary" id="cancelEnrollment">Cancel</button>
+              <button class="primary" id="confirmEnrollment">Confirm Enrollment</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Registration Form Modal -->
+    <div id="registrationModal" class="modal" aria-hidden="true">
+      <div class="modal-box registration-modal">
+        <div class="modal-header">
+          <h2 id="formTitle">Registration Form</h2>
+          <button class="close-btn" id="closeRegistrationModal">×</button>
+        </div>
+        <div class="modal-content">
+          <div class="registration-form" id="registrationFormContent">
+            <!-- Form content will be populated here -->
+          </div>
+          <div class="modal-actions">
+            <button class="secondary" id="closeForm">Close</button>
+            <button class="primary" id="printForm">Print Form</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exam Permit Modal -->
+    <div id="examPermitModal" class="modal" aria-hidden="true">
+      <div class="modal-box exam-permit-modal">
+        <div class="modal-header">
+          <h2>📋 Examination Permits</h2>
+          <button class="close-btn" id="closeExamPermitModal">×</button>
+        </div>
+        <div class="modal-content">
+          <div class="exam-permits-container">
+            <div class="exam-permit-card">
+              <h4>Prelim Examination Permit</h4>
+              <p>Valid for: March 15-20, 2024</p>
+              <button class="permit-btn" id="prelimPermit">Generate Prelim Permit</button>
+            </div>
+            <div class="exam-permit-card">
+              <h4>Midterm Examination Permit</h4>
+              <p>Valid for: April 15-20, 2024</p>
+              <button class="permit-btn" id="midtermPermit">Generate Midterm Permit</button>
+            </div>
+            <div class="exam-permit-card">
+              <h4>Final Examination Permit</h4>
+              <p>Valid for: May 15-20, 2024</p>
+              <button class="permit-btn" id="finalPermit">Generate Final Permit</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
